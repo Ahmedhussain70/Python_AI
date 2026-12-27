@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>AI Assistant</h1>
+          <p class="subtitle">Connected to Python FastAPI &amp; .NET Accounting API</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="health-pill" class="status-pill status-checking" title="Backend connectivity">
+          <span class="dot"></span>
+          <span id="health-text">Checking API...</span>
+        </div>
+        <button id="invalidate-cache-btn" type="button" class="btn btn-secondary">
+          Clear Cache
+        </button>
+        <button id="new-chat-btn" type="button" class="btn btn-secondary">
+          New Chat
+        </button>
+      </div>
+    </header>
+
+    <section class="context-bar" aria-label="Conversation state">
+      <div class="context-item">
+        <span class="context-label">Conversation:</span>
+        <code id="conv-id-display">new</code>
+      </div>
+      <div id="collected-state-bar" class="collected-chips"></div>
+    </section>
+
+    <main id="chat-messages" class="chat-messages" aria-live="polite">
+      <div class="welcome-card">
+        <h2>Ask an accounting, inventory, or orders question</h2>
+        <p>
+          Try a complete question or answer follow-up clarifications naturally — your
+          metrics and date ranges are preserved across turns.
+        </p>
+        <div class="sample-prompts">
+          <button type="button" class="sample-btn" data-question="Calculate the total revenue, total expenses, and net profit from May 2026 to December 2026.">
+            Revenue, expenses &amp; net profit (May–Dec 2026)
+          </button>
+          <button type="button" class="sample-btn" data-question="Calculate total revenue, total expenses, and net profit.">
+            Test clarification flow (missing period)
+          </button>
+          <button type="button" class="sample-btn" data-question="Show our balance sheet as of December 31, 2026.">
+            Balance sheet as of Dec 31, 2026
+          </button>
+          <button type="button" class="sample-btn" data-question="What is our current inventory valuation and low stock status?">
+            Inventory valuation &amp; low stock
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <form id="ask-form" class="composer">
+      <textarea
+        id="question-input"
+        rows="1"
+        placeholder="Ask an accounting question (e.g., Calculate revenue, expenses, and net profit from May 2026 to December 2026)..."
+        aria-label="Message input"
+      ></textarea>
+      <button
+        id="send-btn"
+        type="submit"
+        class="btn btn-primary send-btn"
+        disabled
+        aria-label="Send"
+      >
+        <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
+        </svg>
+        <span class="send-spinner" aria-hidden="true"></span>
+        <span id="send-btn-label" class="send-label">Send</span>
+      </button>
+    </form>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

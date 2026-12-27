@@ -1,0 +1,15 @@
+1- Add a new external system
+.agents\skills\extend-systems-and-endpoints\scripts\extend.cmd add-system hr --pascal-name HR
+
+2- Add a new endpoint to an existing system
+.agents\skills\extend-systems-and-endpoints\scripts\extend.cmd add-endpoint accounting cash_flow --path /cash-flow
+
+3- Inspect or update an existing endpoint slice
+.agents\skills\extend-systems-and-endpoints\scripts\extend.cmd modify-endpoint accounting income_statement --new-path /income-statement-v2
+
+4- Preview removal without deleting anything
+.agents\skills\extend-systems-and-endpoints\scripts\extend.cmd remove-system hr --dry-run
+
+5- Remove a custom system slice and unwire DI/routes
+.agents\skills\extend-systems-and-endpoints\scripts\extend.cmd remove-system hr
+
